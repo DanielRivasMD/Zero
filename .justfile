@@ -17,7 +17,6 @@ _default:
 # config
 ####################################################################################################
 
-app := 'Zero'
 exe := 'x'
 dir := '.zero'
 sh := dir / 'sh'
@@ -29,15 +28,8 @@ tab := dir / 'tab'
 # jobs
 ####################################################################################################
 
-# build exec
-build app=app:
-  @echo "\n\033[1;33mBuilding\033[0;37m...\n=================================================="
-  go build -v -o excalibur/{{app}}
-
-####################################################################################################
-
 # install locally
-install dir=dir app=app exe=exe:
+install dir=dir exe=exe:
   @echo "\n\033[1;33mInstalling\033[0;37m...\n=================================================="
   cargo install --path .
   @echo "\n\033[1;33mCopying\033[0;37m...\n=================================================="
@@ -46,7 +38,7 @@ install dir=dir app=app exe=exe:
   @if test -e "${HOME}/{{launch}}"; then rm -r "${HOME}/{{launch}}"; fi && echo "\033[1;33mlaunch\033[0;37m" && cp -v -R "layouts/launch" "${HOME}/{{launch}}"
   @if test -e "${HOME}/{{monitor}}"; then rm -r "${HOME}/{{monitor}}"; fi && echo "\033[1;33mmonitor\033[0;37m" && cp -v -R "layouts/monitor" "${HOME}/{{monitor}}"
   @if test -e "${HOME}/{{tab}}"; then rm -r "${HOME}/{{tab}}"; fi && echo "\033[1;33mtab\033[0;37m" && cp -v -R "layouts/tab" "${HOME}/{{tab}}"
-  x completion zsh > $HOME/.config/zsh_completion/_x
+  "${HOME}/.cargo/bin/{{exe}}" completion zsh > "${HOME}/.config/zsh_completion/_{{exe}}"
 
 ####################################################################################################
 
