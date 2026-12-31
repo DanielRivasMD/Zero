@@ -23,9 +23,9 @@ zero/
 
 
 
-- refactor in rust => WIP
 - future integrate as rust plugin
 
+- add a command to launch a zellij layout for multi-pane sync on servers
 - add a command to launch a session for rust workspaces => WIP
 
 - collect zellij pane numbers?
